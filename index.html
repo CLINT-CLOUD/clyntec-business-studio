@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clyntec Business Studio</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="erp-topbar">
+  <div class="erp-brand"><img class="erp-logo" src="logo.webp" alt="Clyntec Smart Solutions logo"><span class="erp-brand-caption"><b>BUSINESS STUDIO</b><small>HOLDINGS LTD · ERP</small></span></div>
+  <button class="sidebar-toggle" type="button" aria-label="Toggle navigation">☰</button><div class="topbar-right"><span class="system-status"><i></i> All changes saved locally</span><button class="topbar-btn" type="button" onclick="showView('dashboardView')">Workspace</button></div>
+</header>
+<div class="erp-layout">
+<aside class="erp-sidebar">
+  <div class="sidebar-caption">WORKSPACE</div>
+  <button class="side-link active" data-view="dashboardView"><span>▦</span> Dashboard</button>
+  <div class="sidebar-caption">SELLING</div>
+  <button class="side-link" data-view="leadsView"><span>◎</span> CRM & Leads</button>
+  <button class="side-link" data-view="customersView"><span>♙</span> Customers</button>
+  <button class="side-link" data-view="quotationView"><span>▤</span> Quotations & Invoices</button>
+  <button class="side-link" data-view="catalogueView"><span>▧</span> Product Catalogue</button>
+  <div class="sidebar-caption">BUYING & STOCK</div>
+  <button class="side-link" data-view="itemsView"><span>▦</span> Items & Inventory</button>
+  <button class="side-link" data-view="suppliersView"><span>⇄</span> Suppliers</button>
+  <div class="sidebar-caption">OPERATIONS</div>
+  <button class="side-link" data-view="projectsView"><span>▣</span> Projects & Tasks</button>
+  <button class="side-link" data-view="serviceView"><span>⚙</span> Service Desk</button>
+  <button class="side-link" data-view="expensesView"><span>↗</span> Expenses</button>
+  <div class="sidebar-caption">COMPANY</div>
+  <button class="side-link" data-view="filesView"><span>▤</span> Company Files</button>
+  <div class="sidebar-foot"><b>Clyntec Business Studio</b><small>Simple business management</small><small>Version 2.0 · Offline-ready</small></div>
+</aside>
+<div class="erp-main">
+<div class="workspace-heading"><div><div class="breadcrumb">CLYNTEC / WORKSPACE</div><h1 id="pageHeading">Dashboard</h1></div><div class="heading-date" id="todayLabel"></div></div>
+<section id="dashboardView" class="tool-view active erp-view">
+ <div class="welcome-strip"><div><h2>Good business starts with a clear picture.</h2><p>Track sales, customers, stock and daily operations from one workspace.</p></div><span class="welcome-chip">CLYNTEC HOLDINGS LTD</span></div>
+ <div class="metric-grid">
+  <article class="metric-card"><span>Open leads</span><strong id="dashLeads">0</strong><small>Active sales opportunities</small></article>
+  <article class="metric-card"><span>Customers</span><strong id="dashCustomers">0</strong><small>Customer records</small></article>
+  <article class="metric-card"><span>Items in stock</span><strong id="dashStock">0</strong><small>Tracked inventory units</small></article>
+  <article class="metric-card"><span>Open service jobs</span><strong id="dashService">0</strong><small>Jobs requiring attention</small></article>
+ </div>
+ <div class="dashboard-columns"><section class="erp-panel"><div class="panel-heading"><div><h2>Sales pipeline</h2><p>Current lead stages and opportunity values</p></div><button class="small-action" onclick="showView('leadsView')">Open CRM →</button></div><div id="dashPipeline" class="pipeline-list"></div></section>
+ <section class="erp-panel"><div class="panel-heading"><div><h2>Follow-ups due</h2><p>Next actions to keep business moving</p></div><button class="small-action" onclick="showView('leadsView')">View leads →</button></div><div id="dashFollowups" class="compact-list"></div></section></div>
+ <section class="erp-panel"><div class="panel-heading"><div><h2>Quick access</h2><p>Common tasks</p></div></div><div class="quick-grid"><button onclick="showView('leadsView')">＋ Add a lead</button><button onclick="showView('customersView')">＋ Add a customer</button><button onclick="showView('itemsView')">＋ Add stock item</button><button onclick="showView('quotationView')">＋ Create quotation</button><button onclick="showView('serviceView')">＋ Log service job</button><button onclick="showView('expensesView')">＋ Record expense</button></div></section>
+ <p class="data-note">Demo records are clearly marked. Replace them with your actual company records. Data is stored in this browser; use Company Files to back up your records.</p>
+</section>
+<section id="customersView" class="tool-view erp-view"><div class="module-toolbar"><div><h2>Customer Register</h2><p>Maintain customer contacts and account details.</p></div><button class="primary-action" onclick="addRecord('customers')">＋ New customer</button></div><div class="table-tools"><input id="customersSearch" placeholder="Search customers..." oninput="renderTable('customers')"><button onclick="exportTable('customers')">Export CSV</button></div><div class="table-scroll"><table class="erp-table"><thead><tr><th>Customer</th><th>Contact person</th><th>Phone</th><th>Email</th><th>Location</th><th>Customer type</th><th>Status</th><th></th></tr></thead><tbody id="customersRows"></tbody></table></div></section>
+<section id="itemsView" class="tool-view erp-view"><div class="module-toolbar"><div><h2>Items & Inventory</h2><p>Products, consumables, reorder levels and stock quantities.</p></div><button class="primary-action" onclick="addRecord('items')">＋ New item</button></div><div class="stock-summary" id="stockSummary"></div><div class="table-tools"><input id="itemsSearch" placeholder="Search item code, name or category..." oninput="renderTable('items')"><button onclick="exportTable('items')">Export CSV</button></div><div class="table-scroll"><table class="erp-table"><thead><tr><th>Item code</th><th>Item name</th><th>Category</th><th>Warehouse</th><th>Qty</th><th>Reorder level</th><th>Unit cost (KES)</th><th>Stock status</th><th></th></tr></thead><tbody id="itemsRows"></tbody></table></div></section>
+<section id="suppliersView" class="tool-view erp-view"><div class="module-toolbar"><div><h2>Supplier Register</h2><p>Supplier contacts, categories and payment terms.</p></div><button class="primary-action" onclick="addRecord('suppliers')">＋ New supplier</button></div><div class="table-tools"><input id="suppliersSearch" placeholder="Search suppliers..." oninput="renderTable('suppliers')"><button onclick="exportTable('suppliers')">Export CSV</button></div><div class="table-scroll"><table class="erp-table"><thead><tr><th>Supplier</th><th>Contact person</th><th>Phone</th><th>Email</th><th>Category</th><th>Payment terms</th><th>Status</th><th></th></tr></thead><tbody id="suppliersRows"></tbody></table></div></section>
+<section id="projectsView" class="tool-view erp-view"><div class="module-toolbar"><div><h2>Projects & Tasks</h2><p>Plan installations, deployments, maintenance and internal work.</p></div><button class="primary-action" onclick="addRecord('projects')">＋ New project / task</button></div><div class="table-tools"><input id="projectsSearch" placeholder="Search projects..." oninput="renderTable('projects')"><button onclick="exportTable('projects')">Export CSV</button></div><div class="table-scroll"><table class="erp-table"><thead><tr><th>Project / task</th><th>Customer</th><th>Assigned to</th><th>Start date</th><th>Due date</th><th>Priority</th><th>Status</th><th>Budget (KES)</th><th></th></tr></thead><tbody id="projectsRows"></tbody></table></div></section>
+<section id="serviceView" class="tool-view erp-view"><div class="module-toolbar"><div><h2>Service Desk</h2><p>Log printer repairs, maintenance visits, installations and support requests.</p></div><button class="primary-action" onclick="addRecord('service')">＋ Log service job</button></div><div class="table-tools"><input id="serviceSearch" placeholder="Search ticket, customer or equipment..." oninput="renderTable('service')"><button onclick="exportTable('service')">Export CSV</button></div><div class="table-scroll"><table class="erp-table"><thead><tr><th>Ticket ID</th><th>Customer</th><th>Equipment / issue</th><th>Job type</th><th>Technician</th><th>Date logged</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody id="serviceRows"></tbody></table></div></section>
+<section id="expensesView" class="tool-view erp-view"><div class="module-toolbar"><div><h2>Expenses</h2><p>Record operating costs and keep a simple expense register.</p></div><button class="primary-action" onclick="addRecord('expenses')">＋ Record expense</button></div><div class="expense-summary" id="expenseSummary"></div><div class="table-tools"><input id="expensesSearch" placeholder="Search expense or supplier..." oninput="renderTable('expenses')"><button onclick="exportTable('expenses')">Export CSV</button></div><div class="table-scroll"><table class="erp-table"><thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Supplier / paid to</th><th>Payment method</th><th>Reference</th><th>Amount (KES)</th><th></th></tr></thead><tbody id="expensesRows"></tbody></table></div></section>
+<section id="filesView" class="tool-view erp-view"><div class="module-toolbar"><div><h2>Company Files & Templates</h2><p>Useful working documents for day-to-day company administration.</p></div><button class="primary-action" onclick="backupAllData()">↓ Backup company data</button></div><div class="document-grid" id="documentGrid"></div><div class="erp-panel backup-panel"><h2>Data backup & restore</h2><p>Export your company records to JSON before changing browser or computer. Restore a previous backup to continue working.</p><div class="backup-actions"><button class="primary-action" onclick="backupAllData()">Download full backup (JSON)</button><button class="secondary-action" onclick="document.getElementById('restoreFile').click()">Restore backup</button><input id="restoreFile" type="file" accept="application/json" hidden onchange="restoreAllData(event)"></div><p class="data-note">This is a browser-based starter ERP, not a multi-user hosted database. Records stay on this browser unless exported and transferred.</p></div></section>
+<section id="catalogueView" class="tool-view">
+ <main class="catalogue-shell">
+ <aside class="panel">
+  <h2>Build your catalogue</h2>
+  <div class="catalogue-actions"><button class="btn-light" type="button" onclick="saveCatalogueDraft()">Save draft</button><button class="btn-light" type="button" onclick="document.getElementById('catalogueLoadFile').click()">Load draft</button><button class="btn-primary" type="button" onclick="printCatalogue()">Export / Save as PDF</button></div>
+  <p class="hint">Edit the details and preview updates instantly. For a PDF, choose “Save as PDF” in the print window and select A4 paper.</p>
+  <h3>Company & cover</h3>
+  <div class="field"><label>Catalogue title</label><input id="catTitleInput" value="PRODUCT & SOLUTIONS CATALOGUE"></div>
+  <div class="field"><label>Subtitle</label><textarea id="subtitle">Technology, printing and business solutions you can rely on.</textarea></div>
+  <div class="field"><label>Edition / year</label><input id="edition" value="2026 / 2027 EDITION"></div>
+  <div class="field"><label>Website</label><input id="website" value="www.clyntec.co.ke"></div>
+  <div class="field"><label>Email</label><input id="email" value="info@clyntec.co.ke"></div>
+  <div class="field"><label>Phone / WhatsApp</label><input id="phone" placeholder="+254 ..."></div>
+  <div class="field"><label>Location / service area</label><input id="location" value="Nairobi, Kenya · Serving businesses across Kenya"></div>
+  <div class="field"><label>Cover logo</label><input type="file" id="logoUpload" accept="image/*"><p class="hint">Your supplied Clyntec logo is already included. Upload another only if you want to replace it.</p></div>
+  <hr>
+  <h3>Products & services</h3>
+  <div id="editors"></div>
+  <button class="btn-dark" style="width:100%" onclick="addProduct()">+ Add product / service</button>
+  <hr>
+  <h3>About Clyntec</h3>
+  <div class="field"><label>Company introduction</label><textarea id="about">Clyntec provides practical technology solutions that help businesses work smarter. Our services include printing solutions, managed print services, IT support, networking and security systems.</textarea></div>
+  <div class="field"><label>Call to action</label><input id="ctaTitle" value="Let's find the right solution for your business."></div>
+  <div class="field"><label>Call to action details</label><textarea id="ctaText">Talk to our team for product recommendations, quotations, installation and ongoing support.</textarea></div>
+  <p class="hint">Tip: Add clear product photos and concise specifications. Prices and specifications are editable—confirm them before publishing.</p>
+  <input type="file" id="catalogueLoadFile" accept="application/json" hidden onchange="loadCatalogueDraft(event)">
+</aside>
+ <section class="preview-wrap">
+  <div class="preview-toolbar"><span><b>Live catalogue preview</b> · A4 pages</span><span id="cataloguePageCount">Cover + product pages + company profile</span></div>
+  <div id="catalogue">
+   <section class="cover">
+      <img class="cover-logo" id="catCoverLogo" alt="Clyntec logo" src="logo.webp">
+      <div class="cover-content">
+        <div class="eyebrow">Clyntec Holdings Ltd</div>
+        <h1 id="catPreviewTitle">PRODUCT & SOLUTIONS CATALOGUE</h1>
+        <div class="cover-rule"></div>
+        <div class="cover-subtitle" id="catPreviewSubtitle"></div>
+        <p class="cover-tag" id="catPreviewEdition" style="margin-top:25px;font-size:11px;letter-spacing:1.7px"></p>
+      </div>
+      <div class="catalogue-footer"><span>CLYNTEC HOLDINGS LTD</span><span id="catCoverFooterContact"></span><span>www.clyntec.co.ke</span></div>
+    </section>
+   <div id="catalogueProductPages"></div>
+   <section class="catalogue-page" id="companyProfilePage">
+    <div class="page-head"><img id="catalogueSmallLogo" src="logo.webp" alt="Clyntec logo"><span>Company profile</span></div>
+    <h2 class="section-title">Smart solutions. Reliable support.</h2>
+    <div class="about-block" id="catPreviewAbout"></div>
+    <div class="service-list">
+     <div class="service"><h3>Printing solutions</h3><p>Printers, multifunction devices, consumables, repairs and managed print services.</p></div>
+     <div class="service"><h3>IT support & networking</h3><p>Business IT support, network setup, troubleshooting and infrastructure support.</p></div>
+     <div class="service"><h3>Security systems</h3><p>CCTV and access-control solutions for business and institutional environments.</p></div>
+     <div class="service"><h3>Business communications</h3><p>IP telephony and communication solutions for connected teams.</p></div>
+    </div>
+    <div class="cta"><h2 id="catPreviewCtaTitle"></h2><p id="catPreviewCtaText"></p></div>
+    <div class="catalogue-footer"><span>CLYNTEC HOLDINGS LTD</span><span id="catAboutFooterContact"></span><span>www.clyntec.co.ke</span></div>
+   </section>
+  </div>
+ </section>
+ </main>
+</section>
+<section id="quotationView" class="tool-view">
+ <iframe id="quoteFrame" title="Quote and invoice maker" allow="clipboard-write"></iframe>
+ <div hidden>
+ <div class="quote-toolbar">
+  <button class="secondary" onclick="addRow()">＋ Add item</button>
+  <button class="secondary" onclick="newQuote()">New quotation</button>
+  <button class="convert" id="convertBtn" onclick="convertToInvoice()">Convert to invoice</button>
+  <button onclick="printQuote()">Export / Save PDF</button>
+ </div>
+ <div class="quote-area"><main class="sheet">
+<header class="header"><div><img class="logo" id="quoteLogo" src="logo.webp" alt="Clyntec logo"><div class="brand-info"><input value="www.clyntec.co.ke" aria-label="Website"><input value="info@clyntec.co.ke" aria-label="Email"><input placeholder="Phone number" aria-label="Phone"><input value="Kenya" aria-label="Location"></div></div>
+<div class="doc"><h1 id="quoteDocTitle">QUOTATION</h1><div class="tagline">Reliable · Scalable · Secure</div><div class="doc-number"><label id="numberLabel">QUOTATION NUMBER</label><input id="docNo" value="CLY-QTN-001"></div><div class="status" id="status">QUOTATION · AWAITING APPROVAL</div></div></header>
+<section class="parties"><div class="client"><h3>Prepared for</h3><input class="client-name" placeholder="Client / Company name"><input placeholder="Contact person"><input placeholder="Address"><input placeholder="Phone / Email"><input placeholder="KRA PIN (optional)"></div>
+<div class="details"><div><label id="dateLabel">Quotation date</label><input id="docDate" type="date"></div><div><label id="expiryLabel">Valid until</label><input id="expiryDate" type="date"></div><div><label>Client reference / LPO</label><input placeholder="Optional"></div><div><label>Prepared by</label><input placeholder="Name"></div><div><label>Currency</label><select id="currency" onchange="calculate()"><option>KES</option><option>USD</option><option>EUR</option></select></div><div><label>Payment terms</label><input placeholder="e.g. 50% deposit"></div></div></section>
+<h3>Products and services</h3><table><colgroup><col class="desc"><col class="qty"><col class="rate"><col class="line-total"><col class="remove-cell"></colgroup><thead><tr><th>Description</th><th style="text-align:right">Qty</th><th style="text-align:right">Price</th><th style="text-align:right">Amount</th><th class="remove-cell"></th></tr></thead><tbody id="items"><tr><td><input placeholder="Product / service description"></td><td><input class="qty" type="number" min="0" step="any" value="1" oninput="calculate()"></td><td><input class="rate" type="number" min="0" step="0.01" placeholder="0.00" oninput="calculate()"></td><td class="line-total">KES 0.00</td><td class="remove-cell"><button class="remove-row" onclick="removeRow(this)">×</button></td></tr></tbody></table>
+<div class="add-row-wrap"><button class="secondary" onclick="addRow()">＋ Add another item</button></div>
+<section class="bottom"><div class="notes"><h3>Notes / Scope of work</h3><textarea placeholder="Describe the work, deliverables, warranty or important details."></textarea><div style="font-size:10px;color:#667486;margin-top:6px">Please quote this reference when communicating with us.</div></div>
+<div class="summary"><table><tr><td>Subtotal</td><td id="subtotal">KES 0.00</td></tr><tr><td>Discount</td><td><input id="discount" type="number" min="0" step="0.01" value="0" oninput="calculate()" style="text-align:right;border-bottom:1px solid #dce4ed"></td></tr><tr><td>Taxable amount</td><td id="taxable">KES 0.00</td></tr><tr><td>VAT</td><td id="vat">KES 0.00</td></tr><tr class="grand"><td id="totalLabel">Total quoted</td><td id="total">KES 0.00</td></tr></table><div class="tax-options"><input id="vatOn" type="checkbox" onchange="calculate()"> Apply VAT <input id="vatRate" type="number" min="0" max="100" value="16" oninput="calculate()"> %</div><div class="tax-options"><input id="vatInclusive" type="checkbox" onchange="calculate()"> Prices already include VAT</div></div></section>
+<section class="panel"><h3 id="termsTitle">Terms and conditions</h3><textarea id="terms">• This quotation is valid until the date indicated above.
+• Work will commence upon quotation approval and agreed payment arrangements.
+• Any additional requirements outside the quoted scope will be communicated and quoted separately.
+• Delivery and installation timelines will be agreed upon confirmation of the order.</textarea></section>
+<section class="panel"><h3>Payment details</h3><textarea placeholder="Bank name / Account name / Account number / M-Pesa Paybill or Till / Payment instructions"></textarea></section>
+<footer class="footer"><strong>CLYNTEC HOLDINGS LTD</strong><br>Smart Solutions · Reliable · Scalable · Secure<br>Thank you for considering Clyntec.</footer>
+</main></div>
+</div>
+</section>
+<section id="leadsView" class="tool-view">
+ <main class="leads-shell">
+  <div class="leads-heading"><div><p class="eyebrow">SALES PIPELINE</p><h1>Lead tracker</h1><p class="hint">Keep track of prospects, conversations, opportunities and the next action.</p></div><div class="lead-actions"><button class="btn-light" type="button" onclick="exportLeadsCSV()">Export CSV</button><button class="btn-primary" type="button" onclick="clearLeadForm()">+ New lead</button></div></div>
+  <div class="lead-stats"><article><span>Total leads</span><strong id="leadTotal">0</strong></article><article><span>Follow-ups due</span><strong id="leadDue">0</strong></article><article><span>Open opportunities</span><strong id="leadOpen">0</strong></article><article><span>Pipeline value</span><strong id="leadValue">KES 0</strong></article></div>
+  <div class="leads-layout">
+   <section class="lead-form-card"><h2 id="leadFormTitle">Add a lead</h2><form id="leadForm" onsubmit="saveLead(event)">
+    <input type="hidden" id="leadId">
+    <div class="field"><label>Company / organisation *</label><input id="leadCompany" required placeholder="e.g. ABC School"></div>
+    <div class="field"><label>Contact person</label><input id="leadContact" placeholder="Name of decision maker"></div>
+    <div class="field"><label>Phone / WhatsApp</label><input id="leadPhone" type="tel" placeholder="+254 7..."></div>
+    <div class="field"><label>Email</label><input id="leadEmail" type="email" placeholder="name@company.co.ke"></div>
+    <div class="field"><label>Lead source</label><select id="leadSource"><option>Walk-in</option><option>Field visit</option><option>Referral</option><option>Website</option><option>WhatsApp</option><option>LinkedIn / Social media</option><option>Existing client</option><option>Other</option></select></div>
+    <div class="field"><label>Interested in</label><select id="leadInterest"><option>Printing solutions</option><option>Managed print services</option><option>Printers & supplies</option><option>IT support & networking</option><option>CCTV & security</option><option>VoIP / IP phones</option><option>Software development</option><option>Other</option></select></div>
+    <div class="field"><label>Lead stage</label><select id="leadStage"><option>New</option><option>Contacted</option><option>Needs assessment</option><option>Quotation sent</option><option>Negotiation</option><option>Won</option><option>Lost</option></select></div>
+    <div class="field"><label>Estimated value (KES)</label><input id="leadAmount" type="number" min="0" step="0.01" placeholder="0"></div>
+    <div class="field"><label>Next follow-up date</label><input id="leadFollowup" type="date"></div>
+    <div class="field"><label>Notes / next action</label><textarea id="leadNotes" rows="3" placeholder="What was discussed? What should happen next?"></textarea></div>
+    <div class="lead-form-actions"><button class="btn-primary" type="submit">Save lead</button><button class="btn-light" type="button" onclick="clearLeadForm()">Clear</button></div>
+   </form></section>
+   <section class="lead-list-card"><div class="lead-list-head"><div><h2>Your leads</h2><p class="hint">Search, filter, update or export your sales pipeline.</p></div></div>
+    <div class="lead-filters"><input id="leadSearch" placeholder="Search company, contact, phone..." oninput="renderLeads()"><select id="leadStageFilter" onchange="renderLeads()"><option value="">All stages</option><option>New</option><option>Contacted</option><option>Needs assessment</option><option>Quotation sent</option><option>Negotiation</option><option>Won</option><option>Lost</option></select><select id="leadSourceFilter" onchange="renderLeads()"><option value="">All sources</option><option>Walk-in</option><option>Field visit</option><option>Referral</option><option>Website</option><option>WhatsApp</option><option>LinkedIn / Social media</option><option>Existing client</option><option>Other</option></select></div>
+    <div id="leadList" class="lead-list"><div class="empty-leads">No leads yet. Add your first prospect using the form.</div></div>
+   </section>
+  </div>
+  <p class="lead-storage-note">Your lead records are stored in this browser on this device. Use Export CSV regularly to keep a backup or move the records to another computer.</p>
+ </main>
+</section>
+
+<div id="recordDetailsModal" class="record-modal" aria-hidden="true"><div class="record-modal-backdrop" onclick="closeRecordDetails()"></div><section class="record-modal-panel" role="dialog" aria-modal="true" aria-labelledby="recordDetailsTitle"><div class="record-modal-head"><div><small>RECORD DETAILS</small><h2 id="recordDetailsTitle">Customer</h2></div><button type="button" class="modal-close" onclick="closeRecordDetails()" aria-label="Close">×</button></div><div id="recordDetailsBody" class="record-details-grid"></div><div class="record-modal-actions"><button type="button" class="secondary-action" onclick="closeRecordDetails()">Close</button></div></section></div>
+<script src="app.js" defer></script>
+<script type="module" src="cloud.js"></script>
+</div></div></body></html>

@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{db}/documents {
+  function me() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data; }
+  function staff() { return request.auth != null && exists(/databases/$(db)/documents/users/$(request.auth.uid)); }
+  function isA(r) { return staff() && me().role in r; }
+  match /meta/setup {
+   allow read: if true;
+   allow create: if request.auth != null && getAfter(/databases/$(db)/documents/users/$(request.auth.uid)).data.role == 'Admin';
+  }
+  match /meta/{x} { allow read: if staff(); allow write: if isA(['Admin']); }
+  match /users/{uid} {
+   allow read: if request.auth != null;
+   allow create: if (request.auth.uid == uid && request.resource.data.role == 'Admin' && !exists(/databases/$(db)/documents/meta/setup)) || isA(['Admin']);
+   allow update, delete: if isA(['Admin']);
+  }
+  match /c_payslips/{id} {
+   allow read: if isA(['Admin','HR']) || (staff() && resource.data.username == me().name);
+   allow write: if isA(['Admin']);
+  }
+  match /c_payroll/{id} {
+   allow read: if isA(['Admin','HR','Accounts']);
+   allow create: if isA(['Admin','HR','Accounts']) && request.resource.data.status == 'Draft';
+   allow update: if resource.data.status == 'Draft' && ((isA(['Admin','HR','Accounts']) && request.resource.data.status == 'Draft') || isA(['Admin']));
+   allow delete: if isA(['Admin']) && resource.data.status == 'Draft';
+  }
+  match /c_customers/{id} { allow read: if isA(['Admin','Manager','Coordinator','Technician','Sales','SalesManager','Accounts','Stores','HR']); allow create, update: if isA(['Admin','Manager','SalesManager','Sales','Accounts']); allow delete: if isA(['Admin','Manager','SalesManager']); }
+  match /c_leads/{id} { allow read: if isA(['Admin','Manager','SalesManager','Sales']); allow create, update: if isA(['Admin','Manager','SalesManager','Sales']); allow delete: if isA(['Admin','Manager','SalesManager']); }
+  match /c_items/{id} { allow read: if isA(['Admin','Manager','Coordinator','Technician','Sales','SalesManager','Accounts','Stores','HR']); allow create, update: if isA(['Admin','Manager','Stores','Accounts']); allow delete: if isA(['Admin']); }
+  match /c_suppliers/{id} { allow read: if isA(['Admin','Manager','Accounts','Stores']); allow create, update: if isA(['Admin','Manager','Accounts','Stores']); allow delete: if isA(['Admin']); }
+  match /c_projects/{id} { allow read: if isA(['Admin','Manager','Coordinator','Technician','Sales','SalesManager','Accounts','Stores','HR']); allow create, update: if isA(['Admin','Manager','Coordinator','Technician']); allow delete: if isA(['Admin']); }
+  match /c_service/{id} { allow read: if isA(['Admin','Manager','Coordinator','Technician','Sales','SalesManager','Accounts','Stores','HR']); allow create: if isA(['Admin','Manager','Coordinator','Technician']); allow update: if isA(['Admin','Manager','Coordinator','Technician']) && (!(resource.data.status in ['Completed','Closed']) || isA(['Admin'])); allow delete: if isA(['Admin']); }
+  match /c_expenses/{id} { allow read: if isA(['Admin','Manager','Accounts']); allow create, update: if isA(['Admin','Manager','Accounts']); allow delete: if isA(['Admin']); }
+  match /c_employees/{id} { allow read: if isA(['Admin','HR','Manager']); allow create, update: if isA(['Admin','HR']); allow delete: if isA(['Admin']); }
+  match /c_leave/{id} { allow read: if isA(['Admin','Manager','Coordinator','Technician','Sales','SalesManager','Accounts','Stores','HR']); allow create, update: if isA(['Admin','Manager','Coordinator','Technician','Sales','SalesManager','Accounts','Stores','HR']); allow delete: if isA(['Admin']); }
+  match /c_worksheets/{id} { allow read: if isA(['Admin','Manager','Coordinator','Technician']); allow create, update: if isA(['Admin','Technician']); allow delete: if isA(['Admin']); }
+  match /c_spares/{id} { allow read: if isA(['Admin','Manager','Coordinator','Technician','Sales','SalesManager','Accounts','Stores','HR']); allow create, update: if isA(['Admin','Manager','Coordinator','Technician','Sales','SalesManager','Accounts','Stores','HR']); allow delete: if isA(['Admin']); }
+  match /c_advances/{id} { allow read: if isA(['Admin','HR','Accounts']); allow create, update: if isA(['Admin','HR']); allow delete: if isA(['Admin']); }
+  match /c_hrnotes/{id} { allow read: if isA(['Admin','HR','Manager']); allow create, update: if isA(['Admin','HR','Manager']); allow delete: if isA(['Admin']); }
+  match /c_attendance/{id} { allow read: if isA(['Admin','Manager','Coordinator','Technician','Sales','SalesManager','Accounts','Stores','HR']); allow create, update: if isA(['Admin','Manager','Coordinator','Technician','Sales','SalesManager','Accounts','Stores','HR']); allow delete: if isA(['Admin']); }
+  match /c_campaigns/{id} { allow read: if isA(['Admin','Manager','SalesManager','Sales']); allow create, update: if isA(['Admin','Manager','SalesManager']); allow delete: if isA(['Admin']); }
+  match /c_mktasks/{id} { allow read: if isA(['Admin','Manager','Coordinator','Technician','Sales','SalesManager','Accounts','Stores','HR']); allow create, update: if isA(['Admin','Manager','Coordinator','Technician','Sales','SalesManager','Accounts','Stores','HR']); allow delete: if isA(['Admin']); }
+  match /c_targets/{id} { allow read: if isA(['Admin','Manager','SalesManager','Sales']); allow create, update: if isA(['Admin','Manager','SalesManager']); allow delete: if isA(['Admin']); }
+  match /c_qdocs/{id} { allow read: if isA(['Admin','Manager','SalesManager','Sales','Accounts']); allow create, update: if isA(['Admin','Manager','SalesManager','Sales','Accounts']); allow delete: if isA(['Admin']); }
+  match /c_notes/{id} { allow read: if isA(['Admin','Manager','Coordinator','Technician','Sales','SalesManager','Accounts','Stores','HR']); allow create, update: if isA(['Admin','Manager','Coordinator','Technician','Sales','SalesManager','Accounts','Stores','HR']); allow delete: if isA(['Admin']); }
+ }
+}

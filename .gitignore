@@ -1,0 +1,5 @@
+*.csv
+*Backup*.json
+Clyntec-ERP-Backup*
+.DS_Store
+node_modules/
